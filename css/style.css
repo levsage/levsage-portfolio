@@ -276,18 +276,61 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.01em;
-  background-image: linear-gradient(172deg,
-    #ffffff 0%,
-    #f4f4f4 22%,
-    #8f8f8f 44%,
-    #ffffff 58%,
-    #a8a8a8 76%,
-    #e6e6e6 100%);
+  /* Chrome / brushed-steel texture: many tight light↔dark stops */
+  background-image:
+    linear-gradient(170deg,
+      #e8e8e8 0%,
+      #ffffff 8%,
+      #c8c8c8 16%,
+      #f8f8f8 24%,
+      #9a9a9a 33%,
+      #ffffff 42%,
+      #b0b0b0 50%,
+      #f4f4f4 58%,
+      #888888 67%,
+      #ffffff 76%,
+      #c0c0c0 84%,
+      #f0f0f0 92%,
+      #a8a8a8 100%);
+  background-size: 100% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   padding-right: .05em;
+  /* glow */
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .28))
+          drop-shadow(0 0 6px rgba(200, 200, 200, .18));
+  /* shimmer sweep */
+  animation: metal-shimmer 5s ease-in-out infinite;
+}
+
+@keyframes metal-shimmer {
+  0%, 100% { background-position: 0% 0%; }
+  50%      { background-position: 0% 100%; }
+}
+
+/* glow pulse on the eyebrow dot + headline */
+.hero-eyebrow .dot,
+.info-eyebrow .dot {
+  box-shadow: 0 0 12px rgba(255, 255, 255, .5),
+              0 0 4px rgba(255, 255, 255, .8);
+  animation: dot-pulse 3s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 255, 255, .4), 0 0 3px rgba(255, 255, 255, .7); }
+  50%      { box-shadow: 0 0 18px rgba(255, 255, 255, .7), 0 0 6px rgba(255, 255, 255, .9); }
+}
+
+/* soft text glow on hero title for depth */
+.hero-title {
+  text-shadow: 0 0 40px rgba(255, 255, 255, .03);
+}
+
+/* respect reduced-motion — disable shimmer/pulse */
+@media (prefers-reduced-motion: reduce) {
+  .metal { animation: none; }
+  .hero-eyebrow .dot, .info-eyebrow .dot { animation: none; }
 }
 
 .hero-sub {
