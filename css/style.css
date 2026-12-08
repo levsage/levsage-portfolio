@@ -289,8 +289,12 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 }
 
 /* exact reference .text-info-hero-serif (Info page metallic word) */
-/* Info page keeps same texture as Work — only glow slightly different per reference */
+/* Info page metallic — SAME gradient texture as Work, only glow differs */
 .metal--info {
+  background-image: linear-gradient(to bottom, #f2f2f2 50%, transparent 90%);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
   text-shadow: 0 4px 10px #0057ff33, 0 -4px 10px #ff5a0026, 0 0 30px #fff3;
 }
 
