@@ -106,6 +106,54 @@
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  // ---------- Copy the supplied username (no guessed social URLs) ----------
+  var copyStatus = document.getElementById('copyStatus');
+  var copyTimers = new WeakMap();
+
+  async function writeClipboard(value, sourceButton) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch (e) {
+        // Clipboard permissions can be restricted in embedded previews.
+      }
+    }
+    var field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.setAttribute('aria-label', 'Username to copy');
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(field);
+    field.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    field.remove();
+    sourceButton.focus({ preventScroll: true });
+    return copied;
+  }
+
+  document.querySelectorAll('[data-copy-username]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      var label = button.querySelector('[data-copy-label]');
+      var originalLabel = 'Copy username';
+      var username = button.dataset.copyUsername;
+      clearTimeout(copyTimers.get(button));
+      button.setAttribute('aria-busy', 'true');
+      var copied = await writeClipboard(username, button);
+      button.removeAttribute('aria-busy');
+      if (label) label.textContent = copied ? 'Copied!' : '@' + username;
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? 'Username copied to clipboard: ' + username + '.'
+          : 'Your username is ' + username + '. You can select it from the profile menu to copy manually.';
+      }
+      copyTimers.set(button, setTimeout(function () {
+        if (label) label.textContent = originalLabel;
+      }, 2200));
+    });
+  });
+
   // ---------- Footer year ----------
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
