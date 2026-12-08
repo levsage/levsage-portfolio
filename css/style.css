@@ -518,7 +518,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   letter-spacing: -.03em;
   line-height: 1.08;
   max-width: 18ch;
-  text-shadow: 0 4px 10px #0057ff33, 0 -4px 10px #ff5a0026, 0 0 30px #fff3;
+  text-shadow: 0 5px 10px #0057ff26, 0 -5px 10px #ff5a001a, 0 -5px 25px #ffffff4d;
 }
 
 /* photo frames — bordered rounded cards like the reference */
