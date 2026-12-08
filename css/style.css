@@ -336,12 +336,32 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 
 .projectcard-banner {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: 18px;
   overflow: hidden;
-  aspect-ratio: 1 / 1.06;
-  background: #1a1a1a;
+  aspect-ratio: 1 / 1.12;
+  /* solid header area — text sits on clean color like the reference */
+  background: linear-gradient(165deg, #3a3f46 0%, #26292e 52%, #17181b 100%);
 }
-.projectcard-banner img {
+/* per-card accent headers matched to each image's mood */
+.projectcard--blue .projectcard-banner { background: linear-gradient(165deg, #1d5285 0%, #143a5f 48%, #0e2945 100%); }
+.projectcard--slate .projectcard-banner { background: linear-gradient(165deg, #3a3f46 0%, #26292e 52%, #17181b 100%); }
+.projectcard--amber .projectcard-banner { background: linear-gradient(165deg, #4a3a26 0%, #2e2519 52%, #1a150f 100%); }
+.projectcard--green .projectcard-banner { background: linear-gradient(165deg, #1f3d2e 0%, #16281f 52%, #0f1712 100%); }
+
+/* inset image frame in the lower part of the card */
+.projectcard-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 10px 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .09);
+  background: #101010;
+}
+.projectcard-media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -349,21 +369,19 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   object-fit: cover;
   transition: transform .7s var(--ease);
 }
-.projectcard:hover .projectcard-banner img { transform: scale(1.04); }
+.projectcard:hover .projectcard-media img { transform: scale(1.04); }
 
 .projectcard-overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 22px 20px;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, .62), rgba(8, 8, 8, .30) 48%, rgba(8, 8, 8, .05) 78%, transparent 100%);
+  padding: 24px 22px 16px;
 }
 .projectcard-overlay .projectcard-title,
 .projectcard-overlay .projectcard-desc {
-  text-shadow: 0 1px 14px rgba(0, 0, 0, .5);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
 }
 .projectcard-title-row {
   display: flex;
@@ -392,7 +410,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 }
 .projectcard-desc .strong { color: var(--on-background); font-weight: 500; }
 .projectcard-desc .dash { color: var(--on-background-60); }
-.projectcard-desc .muted { color: var(--on-background-60); }
+.projectcard-desc .muted { color: rgba(242, 242, 242, .72); }
 
 /* ---------- Footer ---------- */
 .footer {
