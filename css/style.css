@@ -510,7 +510,10 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   flex-direction: column;
   gap: 26px;
   overflow: hidden;
-  padding: 140px var(--pad) 48px;
+  /* break out of .info-page max-width — full viewport width like .hero on Work page */
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: 140px calc(50vw - 50% + var(--pad)) 48px;
 }
 /* same background effects as Work page hero */
 .info-hero-noise {
