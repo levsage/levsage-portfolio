@@ -1,254 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LevSage — Info</title>
-  <meta name="description" content="LevSage — About, experience and friends.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Inter:wght@300..700&family=Gloock&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=final001">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f2f2f2'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23101010' text-anchor='middle'>LS</text></svg>">
-</head>
-<body class="body">
-
-  <!-- Loading overlay -->
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="loading-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-    <div class="loading-text">Just a moment.</div>
-  </div>
-
-  <!-- Nav -->
-  <header class="nav-bar">
-    <div class="nav-left">
-      <div class="nav-identity">
-        <div class="nav-name">LevSage</div>
-        <div class="nav-role">Portfolio</div>
-      </div>
-
-      <nav class="nav-center" aria-label="Main">
-        <a href="index.html" class="nav-link is-active">Info</a>
-        <a href="work.html" class="nav-link">Work</a>
-      </nav>
-    </div>
-
-    <div class="nav-right">
-      <div class="chip-socials-wrapper">
-        
-        <a class="chip-socials" href="#" target="_blank" rel="noopener">
-          LinkedIn
-          <svg class="icon-external" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </a>
-        <a class="chip-socials" href="#" target="_blank" rel="noopener">
-          Resume
-          <svg class="icon-external" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </a>
-      </div>
-
-      <div class="menu-anchor">
-        <button class="menu-toggle" id="menuToggle" aria-label="Contact menu" aria-expanded="false">
-          <svg class="icon-at" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-
-        <!-- Contact dropdown -->
-        <div class="contact-popover" id="contactPopover" hidden>
-          
-          <a class="popover-link" href="#" target="_blank" rel="noopener">
-            LinkedIn
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </a>
-          <a class="popover-link" href="#" target="_blank" rel="noopener">
-            Resume
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="info-page">
-    <!-- Intro -->
-    <section class="info-hero reveal-stagger" data-idx="0">
-      <div class="info-hero-noise" aria-hidden="true"></div>
-      <div class="info-hero-glow" aria-hidden="true"></div>
-      <div class="info-hero-fade" aria-hidden="true"></div>
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-caps">About Me</span>
-      </div>
-      <h1 class="info-lead">
-        I'm passionate about creating beautiful products that <em class="metal">empower people.</em>
-      </h1>
-    </section>
-
-    <!-- Photos (placeholders — boss will send real photos) -->
-    <section class="info-gallery reveal-stagger" data-idx="1">
-      <div class="photo-frame photo-frame--tall">
-        <div class="photo-placeholder">PHOTO 01</div>
-      </div>
-      <div class="photo-row">
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 02</div>
-        </div>
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 03</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Story block 1 -->
-    <section class="info-block reveal-stagger" data-idx="3">
-      <h2>My background.</h2>
-      <p>
-        I'm LevSage — a developer, UI/UX designer, digital artist and gamer based
-        in Dhaka. I'm passionate about learning and building creative tech that
-        lives at the intersection of design, code and curiosity.
-      </p>
-      <p>
-        From crafting clean interfaces to exploring the edges of Web3, I care
-        about modularity, craft and attention to detail — how digital products
-        can evolve alongside the people who use them.
-      </p>
-    </section>
-
-    <!-- Story block 2 -->
-    <section class="info-block reveal-stagger" data-idx="4">
-      <h2>How I got here.</h2>
-      <p>
-        I started with curiosity — tweaking HTML and CSS, breaking things,
-        fixing them, and falling in love with the craft. Three-plus years of
-        coding later, I'm comfortable across the stack and always pushing to
-        learn more.
-      </p>
-      <p>
-        Six months into digital art, I found a new way to express ideas visually.
-        Today I blend code and design to build things that feel intentional,
-        fast and alive.
-      </p>
-    </section>
-
-    <section class="info-gallery reveal-stagger" data-idx="2">
-      <div class="photo-row">
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 04</div>
-        </div>
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 05</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="info-block info-block--wide reveal-stagger" data-idx="1">
-      <h2 class="info-heading-caps">Experience</h2>
-      <div class="experience-list">
-        <div class="experience-item">
-          <div class="experience-company">Development</div>
-          <div class="experience-role">Developer — HTML, CSS, JavaScript</div>
-          <div class="experience-date">3+ years</div>
-          <div class="experience-desc">Building web experiences end-to-end — from clean markup and styling to interactive JavaScript. Always shipping, always learning.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">Digital Art</div>
-          <div class="experience-role">Digital Artist</div>
-          <div class="experience-date">6+ months</div>
-          <div class="experience-desc">Exploring visual storytelling through digital art — bringing ideas to life with color, composition and craft.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">UI/UX Design</div>
-          <div class="experience-role">UI/UX Designer</div>
-          <div class="experience-date">Ongoing</div>
-          <div class="experience-desc">Designing interfaces that feel intuitive — bridging the gap between how things look and how they work.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="info-block info-block--wide reveal-stagger" data-idx="2">
-      <h2 class="info-heading-caps">Skills</h2>
-      <div class="friends-grid">
-        <div class="friend-card">
-          <span class="friend-name">HTML</span>
-          <span class="friend-role">Markup & structure</span>
-        </div>
-        <div class="friend-card">
-          <span class="friend-name">CSS</span>
-          <span class="friend-role">Styling & animation</span>
-        </div>
-        <div class="friend-card">
-          <span class="friend-name">JavaScript</span>
-          <span class="friend-role">Interactivity & logic</span>
-        </div>
-        <div class="friend-card">
-          <span class="friend-name">Gaming</span>
-          <span class="friend-role">Strategy & reflexes</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Focus Areas -->
-    <section class="info-block info-block--wide reveal-stagger" data-idx="6">
-      <h2 class="info-heading-caps">Focus Areas</h2>
-      <div class="experience-list">
-        <div class="experience-item">
-          <div class="experience-company">Crypto</div>
-          <div class="experience-role">Exploring decentralized systems and on-chain innovation.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">Finance</div>
-          <div class="experience-role">Interested in how technology reshapes financial tools and access.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">Web3</div>
-          <div class="experience-role">Especially excited about the future of user-owned, open web experiences.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Thanks -->
-    <section class="info-block reveal-stagger" data-idx="5">
-      <h2>Thanks for stopping by!</h2>
-      <p>
-        When I'm not coding or designing, you'll probably find me gaming,
-        exploring new tech, or chasing the next creative spark.
-      </p>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-top-wrapper reveal-stagger">
-      <div class="footer-links-column-wrapper">
-        <div class="footer-links-column">
-          <div class="footer-links-label">MAIN</div>
-          <a href="index.html" class="footer-link">Info</a>
-          <a href="work.html" class="footer-link">Work</a>
-        </div>
-        <div class="footer-links-column">
-          <div class="footer-links-label">CONTACT</div>
-          
-          <a href="#" class="footer-link" target="_blank" rel="noopener">LinkedIn
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-          <a href="#" class="footer-link" target="_blank" rel="noopener">Resume
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom-wrapper">
-      <div class="footer-bottom-left">
-        <div>© <span id="year">2026</span> LevSage (@levsageai). All Rights Reserved.</div>
-        <div class="footer-dim">Made with love and strong tea in Dhaka.</div>
-      </div>
-      <div class="footer-bottom-right">
-        <div class="footer-dim">Open to new opportunities 😉</div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js?v=final001"></script>
-</body>
+<!doctype html>
+<html lang="en" class="bg-[#0a0a0a]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta
+      name="description"
+      content="LevSage — developer, UI/UX designer, digital artist and gamer. I turn code & curiosity into creative experiences."
+    />
+    <title>LevSage — Developer, Designer & Digital Artist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        background: #0a0a0a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

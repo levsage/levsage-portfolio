@@ -1,0 +1,307 @@
+/**
+ * All portfolio content lives here so it can be edited in one place.
+ */
+
+export const profile = {
+  name: "LevSage",
+  handle: "@levsageai",
+  username: "levsageai",
+  avatar: "https://i.ibb.co/v44vxbmD/IMG-20260819-190803-496.jpg",
+  location: "Dhaka",
+  year: new Date().getFullYear(),
+  tagline: "I design, build & create",
+  taglineAccent: "for the open web.",
+  /** Rotating second sentence under the headline (typewriter effect) */
+  heroLines: [
+    "Half developer, half artist — fully curious.",
+    "Code by day, pixels by night, Web3 always.",
+    "Building communities one Discord at a time.",
+  ],
+  roles: "Developer. UI/UX designer. Digital artist. Gamer.",
+  rolesSoft: "Passionate about learning and building creative tech.",
+};
+
+/* --------------------------- Links & contact -------------------------- */
+
+export type ContactLink = {
+  id: "x" | "discord" | "email";
+  label: string;
+  value: string;
+  /** Opens in a new tab / mail client when present */
+  href?: string;
+  /** Text copied to the clipboard */
+  copy: string;
+  note: string;
+};
+
+export const links: ContactLink[] = [
+  {
+    id: "x",
+    label: "X (Twitter)",
+    value: "@LevSageAI",
+    href: "https://x.com/LevSageAI",
+    copy: "https://x.com/LevSageAI",
+    note: "10k+ followers · posting daily",
+  },
+  {
+    id: "discord",
+    label: "Discord",
+    value: "levsageai",
+    copy: "levsageai",
+    note: "Where most of my work happens",
+  },
+  {
+    id: "email",
+    label: "Email",
+    value: "levsage1145@gmail.com",
+    href: "mailto:levsage1145@gmail.com",
+    copy: "levsage1145@gmail.com",
+    note: "For collaborations & opportunities",
+  },
+];
+
+/* ------------------------------ Info page ----------------------------- */
+
+export const about = {
+  eyebrow: "The person behind the pixels",
+  title: "A builder with a creative side.",
+  paragraphs: [
+    {
+      before: "I'm ",
+      strong: "LevSage",
+      after:
+        ", known online as @levsageai — a developer, UI/UX designer, digital artist and gamer based in Dhaka, with a passion for learning and building creative tech.",
+    },
+    {
+      before:
+        "I enjoy connecting the technical and visual sides of an idea: writing code, thinking through an interface, and exploring what I can create next. Curiosity is the thread that ties it all together.",
+    },
+  ],
+};
+
+export type Stat = { label: string; value: number; unit?: string; suffix: string; caption: string };
+
+export const stats: Stat[] = [
+  { label: "Years of coding", value: 3, suffix: "+", caption: "Building with code" },
+  { label: "Months of digital art", value: 6, suffix: "+", caption: "Exploring visual ideas" },
+];
+
+export const experience = [
+  {
+    title: "Development",
+    role: "HTML, CSS & JavaScript",
+    duration: "3+ years",
+    description:
+      "Writing code, exploring ideas and building for the web. A growing foundation shaped by hands-on learning and a love for making things.",
+  },
+  {
+    title: "Digital Art",
+    role: "Digital Artist",
+    duration: "6+ months",
+    description:
+      "Experimenting with digital art, developing my visual style and bringing a more creative perspective to the things I build.",
+  },
+  {
+    title: "UI/UX Design",
+    role: "UI/UX Designer",
+    duration: "Ongoing",
+    description:
+      "Designing interfaces that feel intuitive — bridging the gap between how things look and how they work.",
+  },
+];
+
+export const skills = {
+  eyebrow: "Skills & interests",
+  intro: "A foundation in front-end development, with a creative eye and a love for gaming.",
+  items: [
+    { name: "HTML", sub: "Structure" },
+    { name: "CSS", sub: "Style" },
+    { name: "JavaScript", sub: "Interaction" },
+    { name: "Gaming", sub: "Play & perspective" },
+  ],
+};
+
+export const focus = {
+  eyebrow: "Focus areas",
+  introBefore: "My strongest interest is ",
+  introStrong: "Web3",
+  introAfter:
+    ", alongside the worlds of crypto and finance. There's always something new to understand — and another idea to explore.",
+  items: [
+    {
+      name: "Web3",
+      badge: "Main focus",
+      description: "Exploring the ideas and technology behind a more open, decentralized web.",
+      status: "Learning & building",
+      highlighted: true,
+    },
+    {
+      name: "Crypto",
+      description: "Learning about digital assets, blockchain technology and the possibilities they bring.",
+      status: "Following the possibilities",
+    },
+    {
+      name: "Finance",
+      description: "Curious about financial systems and how technology can make them easier to understand.",
+      status: "Connecting the dots",
+    },
+  ],
+};
+
+export const offDuty = {
+  eyebrow: "Away from the editor",
+  title: "A gamer at heart.",
+  text: "Gaming is another part of my world. Whether I'm playing, designing or coding, I enjoy exploring new ideas, learning as I go and getting a little better along the way.",
+  cta: "Explore my work",
+};
+
+/* ------------------------------ Work page ----------------------------- */
+
+export const work = {
+  eyebrow: "Work",
+  tagline: "Building communities across",
+  taglineAccent: "Web3 & Discord.",
+  intro: "Crypto. Community management. X influencer.",
+  introSoft: "Mainly working in Web3 and Discord — active every day.",
+};
+
+export const workStats: Stat[] = [
+  { label: "X (Twitter) followers", value: 10, unit: "k", suffix: "+", caption: "@LevSageAI" },
+  { label: "Dlicom App spotlights", value: 18, suffix: "", caption: "Artworks featured" },
+  { label: "Availability", value: 7, suffix: "/7", caption: "Active every day" },
+];
+
+export const services = {
+  eyebrow: "What I do",
+  intro:
+    "I work mainly in Web3 and Discord — growing communities, creating content and representing projects as an influencer.",
+  items: [
+    {
+      name: "Crypto",
+      sub: "Web3 native",
+      description:
+        "Hands-on in the crypto space every day: following projects, their communities and the culture around them.",
+    },
+    {
+      name: "Community Management",
+      sub: "Discord",
+      description:
+        "Running and moderating Discord communities — keeping them active, organised and welcoming for new members.",
+    },
+    {
+      name: "X Influencer",
+      sub: "10k+ followers",
+      description:
+        "Sharing projects, artwork and insights with a growing audience on X, and amplifying the communities I'm part of.",
+    },
+  ],
+};
+
+export const roles = [
+  { project: "DlicomApp", role: "DCO", artKey: "dlicom" },
+  { project: "RetiumChain", role: "Retium Active", artKey: "retium" },
+  { project: "Acepyr", role: "Influencer, Polymath" },
+  { project: "Fluton", role: "Fluton Apex", artKey: "fluton" },
+] as const;
+
+/* ------------------------------- Artwork ------------------------------ */
+
+export type Artwork = {
+  src: string;
+  alt: string;
+  /** width / height, used to reserve space before the image loads */
+  ratio: number;
+};
+
+export type ArtCollection = {
+  key: "retium" | "fluton" | "dlicom";
+  title: string;
+  project: string;
+  note: string;
+  items: Artwork[];
+};
+
+export const artwork: ArtCollection[] = [
+  {
+    key: "retium",
+    title: "Retium",
+    project: "RetiumChain",
+    note: "Community artwork",
+    items: [
+      {
+        src: "https://i.ibb.co/FktDGSnr/Untitled6-20261027204622.jpg",
+        alt: "Retium artwork — hooded figure holding a glowing pumpkin",
+        ratio: 1,
+      },
+    ],
+  },
+  {
+    key: "fluton",
+    title: "Fluton",
+    project: "Fluton Apex",
+    note: "Community artwork",
+    items: [
+      {
+        src: "https://i.ibb.co/TMyRXX3w/HVtz-Yg-Lbo-AAHQ-a.webp",
+        alt: "Fluton artwork",
+        ratio: 2048 / 1153,
+      },
+    ],
+  },
+  {
+    key: "dlicom",
+    title: "Dlicom App",
+    project: "DlicomApp",
+    note: "18 spotlights — a selection",
+    items: [
+      {
+        src: "https://i.ibb.co/TMb2LNwb/HSGYtj8bw-AAMp1w.webp",
+        alt: "Dlicom App spotlight artwork 1",
+        ratio: 1536 / 2048,
+      },
+      {
+        src: "https://i.ibb.co/gMfQFdQb/HSp-Ns4-Ra-MAAw-QKN.webp",
+        alt: "Dlicom App spotlight artwork 2",
+        ratio: 1,
+      },
+      {
+        src: "https://i.ibb.co/TBpbbWRk/HQu4jirb0-AAIXXg.jpg",
+        alt: "Dlicom App spotlight artwork 3",
+        ratio: 2048 / 1326,
+      },
+      {
+        src: "https://i.ibb.co/QFPzKYmm/HR6-B-8-Qa-AAAXG4-Y.webp",
+        alt: "Dlicom App spotlight artwork 4",
+        ratio: 1536 / 2048,
+      },
+      {
+        src: "https://i.ibb.co/TxfFn1fL/HRQwb-Pjbk-AEw-Vh-B.jpg",
+        alt: "Dlicom App spotlight artwork 5",
+        ratio: 2048 / 1808,
+      },
+      {
+        src: "https://i.ibb.co/ZpS4Nrpn/HQ5a9tsa4-AAw-Kl-A.jpg",
+        alt: "Dlicom App spotlight artwork 6",
+        ratio: 1,
+      },
+      {
+        src: "https://i.ibb.co/FLKC5bRj/HQX7qw-Zac-AAWx-Hd.jpg",
+        alt: "Dlicom App spotlight artwork 7",
+        ratio: 1917 / 2048,
+      },
+      {
+        src: "https://i.ibb.co/gGvTT2y/HRxe-Q1eb-MAAG8-K6.webp",
+        alt: "Dlicom App spotlight artwork 8",
+        ratio: 1,
+      },
+    ],
+  },
+];
+
+/** Flat list of every artwork, used by the lightbox */
+export const allArtwork: (Artwork & { collection: string })[] = artwork.flatMap((c) =>
+  c.items.map((item) => ({ ...item, collection: c.title }))
+);
+
+export const artCover = (key: ArtCollection["key"]) =>
+  artwork.find((c) => c.key === key)?.items[0];
