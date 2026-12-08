@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevSage — Info</title>
+  <meta name="description" content="LevSage — About, experience and friends.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Gloock&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f2f2f2'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23101010' text-anchor='middle'>LS</text></svg>">
+</head>
+<body class="body">
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+    <div class="loading-text">Just a moment.</div>
+  </div>
+
+  <!-- Nav bar -->
+  <header class="nav-bar">
+    <div class="nav-left">
+      <a href="index.html" class="logomark" aria-label="Home">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#f2f2f2"/>
+          <path d="M14 12v18h12" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="33" r="4.5" fill="#101010"/>
+        </svg>
+      </a>
+      <div class="nav-identity">
+        <div class="nav-name">LevSage</div>
+        <div class="nav-role">Portfolio</div>
+      </div>
+    </div>
+
+    <nav class="nav-center" aria-label="Main">
+      <span class="nav-indicator-pill" id="navPill"></span>
+      <span class="nav-indicator-glow" id="navGlow"></span>
+      <a href="index.html" class="nav-link" data-nav="work">Work</a>
+      <a href="info.html" class="nav-link is-active" data-nav="info">Info</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="chip-socials-wrapper">
+        <!-- TODO(boss): replace with real LinkedIn / Resume links -->
+        <a class="chip-socials" href="#" target="_blank" rel="noopener">
+          LinkedIn
+          <svg class="icon-external" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a class="chip-socials" href="#" target="_blank" rel="noopener">
+          Resume
+          <svg class="icon-external" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon-at" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen menu -->
+  <div class="mobile-popup-menu" id="menuOverlay" hidden>
+    <div class="menu-cards-wrapper">
+      <div class="menu-card">
+        <div class="menu-card-label">MAIN</div>
+        <div class="menu-items-wrapper">
+          <a href="index.html" class="menu-item">Work</a>
+          <a href="info.html" class="menu-item is-current">Info</a>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-label">CONTACT</div>
+        <div class="menu-items-wrapper">
+          <!-- TODO(boss): replace with real links -->
+          <a href="#" class="menu-item" target="_blank" rel="noopener">LinkedIn
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="menu-item" target="_blank" rel="noopener">Resume
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="info-page">
+    <!-- Intro -->
+    <section class="info-hero reveal">
+      <div class="info-eyebrow">ABOUT ME</div>
+      <h1 class="info-lead">
+        I'm passionate about crafting <span class="info-serif">beautiful</span> products that empower people.
+      </h1>
+    </section>
+
+    <!-- Photo grid (placeholders — boss will send real photos) -->
+    <section class="info-grid reveal">
+      <div class="info-photo">PHOTO 01</div>
+      <div class="info-photo">PHOTO 02</div>
+    </section>
+
+    <!-- Story block 1 -->
+    <section class="info-block reveal">
+      <h2>My background.</h2>
+      <!-- TODO(boss): replace with your real story -->
+      <p>
+        Placeholder — a short story about where you started, what you studied,
+        and what got you hooked on building things for the web. Send me your
+        details, boss, and I'll drop them right in here.
+      </p>
+      <p>
+        I care about modularity, craft and attention to detail — how digital
+        products can evolve alongside the people who use them.
+      </p>
+    </section>
+
+    <!-- Story block 2 -->
+    <section class="info-block reveal">
+      <h2>How I got here.</h2>
+      <!-- TODO(boss): replace with your real story -->
+      <p>
+        Placeholder — the journey: first projects, first wins, first lessons
+        learned the hard way. This is your story, so tell it your way.
+      </p>
+      <p>
+        I wanted to push my craft at a faster pace and have a positive impact
+        on vastly more people.
+      </p>
+    </section>
+
+    <section class="info-grid reveal">
+      <div class="info-photo">PHOTO 03</div>
+      <div class="info-photo">PHOTO 04</div>
+    </section>
+
+    <!-- Experience -->
+    <section class="info-block reveal" style="max-width: none;">
+      <h2>EXPERIENCE</h2>
+      <div class="experience-list">
+        <!-- TODO(boss): replace with your real experience -->
+        <div class="experience-item">
+          <div class="experience-company">Company One</div>
+          <div class="experience-role">Role title</div>
+          <div class="experience-date">2024 — Present</div>
+          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
+        </div>
+        <div class="experience-item">
+          <div class="experience-company">Company Two</div>
+          <div class="experience-role">Role title</div>
+          <div class="experience-date">2022 — 2024</div>
+          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
+        </div>
+        <div class="experience-item">
+          <div class="experience-company">Company Three</div>
+          <div class="experience-role">Role title</div>
+          <div class="experience-date">2020 — 2022</div>
+          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friends -->
+    <section class="info-block reveal" style="max-width: none;">
+      <h2>FRIENDS</h2>
+      <!-- TODO(boss): replace with your real friends/links -->
+      <div class="friends-grid">
+        <a href="#" class="friend-card" target="_blank" rel="noopener">
+          <span class="friend-name">Friend One</span>
+          <span class="friend-role">Role — Company</span>
+          <span class="friend-link">website.com
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+        <a href="#" class="friend-card" target="_blank" rel="noopener">
+          <span class="friend-name">Friend Two</span>
+          <span class="friend-role">Role — Company</span>
+          <span class="friend-link">website.com
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+        <a href="#" class="friend-card" target="_blank" rel="noopener">
+          <span class="friend-name">Friend Three</span>
+          <span class="friend-role">Role — Company</span>
+          <span class="friend-link">website.com
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Thanks -->
+    <section class="info-block reveal">
+      <h2>Thanks for stopping by!</h2>
+      <p>
+        In my spare time you'll probably find me exploring new tech, shipping
+        side projects, or perfecting the next cup of tea.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top-wrapper reveal">
+      <a href="index.html" class="logomark-footer" aria-label="Home">
+        <svg viewBox="0 0 48 48" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#f2f2f2"/>
+          <path d="M14 12v18h12" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="33" r="4.5" fill="#101010"/>
+        </svg>
+      </a>
+      <div class="footer-links-column-wrapper">
+        <div class="footer-links-column">
+          <div class="footer-links-label">MAIN</div>
+          <a href="index.html" class="footer-link">Work</a>
+          <a href="info.html" class="footer-link">Info</a>
+        </div>
+        <div class="footer-links-column">
+          <div class="footer-links-label">CONTACT</div>
+          <!-- TODO(boss): replace with real links -->
+          <a href="#" class="footer-link" target="_blank" rel="noopener">LinkedIn
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="footer-link" target="_blank" rel="noopener">Resume
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-wrapper">
+      <div class="footer-bottom-left">
+        <div>© <span id="year">2026</span> LevSage. All Rights Reserved.</div>
+        <div class="footer-dim">Made with love and strong tea in Dhaka.</div>
+      </div>
+      <div class="footer-bottom-right">
+        <div class="footer-dim">Open to new opportunities 😉</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
