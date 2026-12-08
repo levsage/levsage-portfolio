@@ -509,7 +509,6 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   display: flex;
   flex-direction: column;
   gap: 26px;
-  overflow: hidden;
   padding: 140px var(--pad) 48px;
 }
 /* same background effects as Work page hero */
@@ -527,8 +526,8 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   position: absolute;
   z-index: 0;
   top: 18%;
-  left: -10%;
-  right: -10%;
+  left: 0;
+  right: 0;
   height: 46%;
   background: radial-gradient(ellipse 60% 55% at 42% 50%, rgba(255, 255, 255, .20), rgba(255, 255, 255, .06) 45%, transparent 70%);
   filter: blur(40px);
