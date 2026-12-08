@@ -340,12 +340,12 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   flex-direction: column;
   border-radius: 18px;
   overflow: hidden;
-  aspect-ratio: 1 / 1.12;
+  aspect-ratio: 1 / 1.18;
   /* solid header area — text sits on clean color like the reference */
   background: linear-gradient(165deg, #3a3f46 0%, #26292e 52%, #17181b 100%);
 }
 /* per-card accent headers matched to each image's mood */
-.projectcard--blue .projectcard-banner { background: linear-gradient(165deg, #1d5285 0%, #143a5f 48%, #0e2945 100%); }
+.projectcard--blue .projectcard-banner { background: linear-gradient(168deg, #1b6291 0%, #134a72 46%, #0b2f4d 100%); }
 .projectcard--slate .projectcard-banner { background: linear-gradient(165deg, #3a3f46 0%, #26292e 52%, #17181b 100%); }
 .projectcard--amber .projectcard-banner { background: linear-gradient(165deg, #4a3a26 0%, #2e2519 52%, #1a150f 100%); }
 .projectcard--green .projectcard-banner { background: linear-gradient(165deg, #1f3d2e 0%, #16281f 52%, #0f1712 100%); }
@@ -355,11 +355,12 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   position: relative;
   flex: 1;
   min-height: 0;
-  margin: 0 10px 10px;
-  border-radius: 12px;
+  /* wide side margins so the accent color frames the image like the reference */
+  margin: 6px 24px 14px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .09);
   background: #101010;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
 }
 .projectcard-media img {
   position: absolute;
@@ -376,8 +377,8 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 24px 22px 16px;
+  gap: 14px;
+  padding: 26px 26px 10px;
 }
 .projectcard-overlay .projectcard-title,
 .projectcard-overlay .projectcard-desc {
@@ -391,7 +392,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 }
 .projectcard-title {
   font-family: 'Albert Sans', 'Inter', sans-serif;
-  font-size: clamp(24px, 6.4vw, 34px);
+  font-size: clamp(26px, 6.8vw, 34px);
   font-weight: 500;
   letter-spacing: -.02em;
   color: #fff;
