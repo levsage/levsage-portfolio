@@ -194,10 +194,10 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100svh;
+  /* top-aligned like the reference — no centered empty gaps */
   display: flex;
-  align-items: center;
-  padding: 132px var(--pad) 72px;
+  align-items: flex-start;
+  padding: 140px var(--pad) 48px;
   overflow: hidden;
 }
 .hero-noise {
@@ -359,7 +359,11 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   flex-direction: column;
   gap: 12px;
   padding: 22px 20px;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, .42), rgba(8, 8, 8, .12) 45%, transparent 70%);
+  background: linear-gradient(to bottom, rgba(8, 8, 8, .62), rgba(8, 8, 8, .30) 48%, rgba(8, 8, 8, .05) 78%, transparent 100%);
+}
+.projectcard-overlay .projectcard-title,
+.projectcard-overlay .projectcard-desc {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .5);
 }
 .projectcard-title-row {
   display: flex;
@@ -563,6 +567,8 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 @media (min-width: 1024px) {
   :root { --pad: 40px; }
   .projectcard-banner { aspect-ratio: 16 / 8.6; }
+  /* desktop: modest min-height only — content stays top-aligned, no big gaps */
+  .hero { min-height: 78svh; padding-top: 176px; }
 }
 
 @media (max-width: 700px) {
