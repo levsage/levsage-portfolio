@@ -309,12 +309,6 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 }
 
 /* static glow on eyebrow dot (reference has no pulse animation) */
-.hero-eyebrow .dot,
-.info-eyebrow .dot,
-.eyebrow .eyebrow-dot {
-  box-shadow: 0 0 8px rgba(255, 255, 255, .4), 0 0 3px rgba(255, 255, 255, .7);
-}
-
 /* soft text glow on hero title for depth */
 .hero-title {
   text-shadow: 0 5px 10px #0057ff26, 0 -5px 10px #ff5a001a, 0 -5px 25px #ffffff4d;
@@ -510,7 +504,42 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   flex-direction: column;
   gap: clamp(56px, 9vw, 104px);
 }
-.info-hero { display: flex; flex-direction: column; gap: 26px; }
+.info-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  overflow: hidden;
+  padding: 140px var(--pad) 48px;
+}
+/* same background effects as Work page hero */
+.info-hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+.info-hero-glow {
+  position: absolute;
+  z-index: 0;
+  top: 18%;
+  left: -10%;
+  right: -10%;
+  height: 46%;
+  background: radial-gradient(ellipse 60% 55% at 42% 50%, rgba(255, 255, 255, .20), rgba(255, 255, 255, .06) 45%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+/* content sits above background effects */
+.info-hero > .eyebrow,
+.info-hero > .info-lead {
+  position: relative;
+  z-index: 1;
+}
 .info-lead {
   font-family: 'Albert Sans', 'Inter', sans-serif;
   font-size: clamp(34px, 9.5vw, 72px);
