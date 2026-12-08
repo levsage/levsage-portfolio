@@ -77,7 +77,12 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   align-items: center;
   padding: 20px var(--pad);
   background: transparent;
+  transition: padding .4s var(--ease);
 }
+/* minimize the Info/Work bar while scrolling down */
+.nav-bar.is-minimized { padding-top: 10px; padding-bottom: 10px; }
+.nav-bar.is-minimized .nav-center { transform: scale(.82); transform-origin: left center; }
+.nav-bar.is-minimized .menu-toggle { transform: scale(.88); }
 .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .logomark { display: flex; align-items: center; transition: transform .3s var(--ease); }
 .logomark:hover { transform: scale(1.06); }
@@ -94,6 +99,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   background: var(--on-background-05);
   border-radius: 999px;
   margin-left: 6px;
+  transition: transform .4s var(--ease);
 }
 .nav-link {
   position: relative;
@@ -152,7 +158,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   border-radius: 50%;
   border: 1.4px solid var(--on-background-12);
   color: var(--on-background);
-  transition: background-color .3s var(--ease), border-color .3s var(--ease);
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), transform .4s var(--ease);
 }
 .menu-toggle:hover { background: var(--on-background-05); border-color: var(--on-background-20); }
 .menu-toggle .icon-close { display: none; }

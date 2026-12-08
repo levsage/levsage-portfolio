@@ -51,6 +51,20 @@
     });
   }
 
+  // ---------- Minimize Info/Work bar on scroll down, restore on scroll up ----------
+  var navBar = document.querySelector('.nav-bar');
+  var lastScrollY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    if (!navBar) return;
+    var y = window.scrollY;
+    if (y > 140 && y > lastScrollY) {
+      navBar.classList.add('is-minimized');
+    } else if (y < lastScrollY || y <= 140) {
+      navBar.classList.remove('is-minimized');
+    }
+    lastScrollY = y;
+  }, { passive: true });
+
   // ---------- Scroll reveal ----------
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
