@@ -65,18 +65,43 @@
     lastScrollY = y;
   }, { passive: true });
 
-  // ---------- Scroll reveal ----------
-  var revealEls = document.querySelectorAll('.reveal');
+  // ---------- Rise-from-bottom reveal (reference: perryw-2023) ----------
+  // .reveal        — single element rises when it enters viewport
+  // .reveal-stagger — container whose children cascade up one-by-one
+  // .hero-load      — above-the-fold content rises on page load (no scroll needed)
+  var revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+
+  // Elements already in viewport on load get a slight stagger
+  function inViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.92 && r.bottom > 0;
+  }
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          // small per-element stagger for groups of reveals (e.g. project cards)
+          var delay = entry.target.dataset.delay || 0;
+          if (delay) {
+            setTimeout(function () { entry.target.classList.add('is-visible'); }, parseInt(delay, 10));
+          } else {
+            entry.target.classList.add('is-visible');
+          }
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) {
+      // if already visible on load, stagger it slightly for a nicer entrance
+      if (inViewport(el) && !el.classList.contains('hero-load')) {
+        var idx = parseInt(el.dataset.idx || '0', 10);
+        setTimeout(function () { el.classList.add('is-visible'); }, 120 + idx * 120);
+      } else {
+        io.observe(el);
+      }
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }

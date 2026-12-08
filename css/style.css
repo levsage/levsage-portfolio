@@ -566,12 +566,60 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 .friend-card:hover .friend-link { color: var(--on-background); }
 
 /* ---------- Reveal ---------- */
+/* ===== Rise-from-bottom reveal system (reference: perryw-2023) ===== */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  transform: translateY(42px);
+  transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Staggered children — each child rises one after another like the reference */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity .85s cubic-bezier(.22,.61,.36,1), transform .85s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 360ms; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 450ms; }
+.reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 540ms; }
+.reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 630ms; }
+
+/* Page-load hero cascade — fires immediately after load overlay hides */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(42px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-load > * {
+  opacity: 0;
+  animation: hero-rise .9s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.hero-load > *:nth-child(1) { animation-delay: 100ms; }
+.hero-load > *:nth-child(2) { animation-delay: 220ms; }
+.hero-load > *:nth-child(3) { animation-delay: 340ms; }
+.hero-load > *:nth-child(4) { animation-delay: 460ms; }
+.hero-load > *:nth-child(5) { animation-delay: 580ms; }
+.hero-load > *:nth-child(6) { animation-delay: 700ms; }
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-stagger > *, .hero-load > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
