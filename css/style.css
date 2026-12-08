@@ -272,66 +272,50 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 
 /* metallic serif italic accent — "stories." / "empower people." */
 .metal {
-  font-family: 'Gloock', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -.01em;
-  /* Chrome / brushed-steel texture: many tight light↔dark stops */
-  background-image:
-    linear-gradient(170deg,
-      #e8e8e8 0%,
-      #ffffff 8%,
-      #c8c8c8 16%,
-      #f8f8f8 24%,
-      #9a9a9a 33%,
-      #ffffff 42%,
-      #b0b0b0 50%,
-      #f4f4f4 58%,
-      #888888 67%,
-      #ffffff 76%,
-      #c0c0c0 84%,
-      #f0f0f0 92%,
-      #a8a8a8 100%);
-  background-size: 100% 200%;
+  /* exact reference .text-hero-serif:
+     vertical white->transparent gradient (polished metal catching light from above) */
+  background-image: linear-gradient(to bottom, #f2f2f2 50%, transparent 90%);
+  letter-spacing: -2px;
+  /* exact reference chromatic glow: blue below, orange above, white spread */
+  text-shadow: 0 5px 15px #0057ff1a, 0 -5px 15px #ff5a0014, 0 0 30px #fff3;
+  -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-right: 12px;
+  font-family: 'Gloock', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* exact reference .text-info-hero-serif (Info page metallic word) */
+.metal--info {
+  background-image: linear-gradient(to bottom, #f2f2f2 50%, #f2f2f233);
+  letter-spacing: -1px;
+  text-shadow: 0 4px 6px #0057ff26, 0 -4px 6px #ff5a001a, 0 0 20px #ffffff40;
+}
+
+/* exact reference .text-hero.project-title (project card titles) */
+.projectcard-title {
+  background-image: linear-gradient(to bottom, #f2f2f2 50%, transparent);
+  letter-spacing: -1px;
+  text-shadow: 0 5px 15px #0057ff33, 0 -5px 15px #ff5a0026, 0 -5px 25px #ffffff40;
   -webkit-text-fill-color: transparent;
-  padding-right: .05em;
-  /* glow */
-  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .28))
-          drop-shadow(0 0 6px rgba(200, 200, 200, .18));
-  /* shimmer sweep */
-  animation: metal-shimmer 5s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
-@keyframes metal-shimmer {
-  0%, 100% { background-position: 0% 0%; }
-  50%      { background-position: 0% 100%; }
-}
-
-/* glow pulse on the eyebrow dot + headline */
+/* static glow on eyebrow dot (reference has no pulse animation) */
 .hero-eyebrow .dot,
-.info-eyebrow .dot {
-  box-shadow: 0 0 12px rgba(255, 255, 255, .5),
-              0 0 4px rgba(255, 255, 255, .8);
-  animation: dot-pulse 3s ease-in-out infinite;
-}
-@keyframes dot-pulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(255, 255, 255, .4), 0 0 3px rgba(255, 255, 255, .7); }
-  50%      { box-shadow: 0 0 18px rgba(255, 255, 255, .7), 0 0 6px rgba(255, 255, 255, .9); }
+.info-eyebrow .dot,
+.eyebrow .eyebrow-dot {
+  box-shadow: 0 0 8px rgba(255, 255, 255, .4), 0 0 3px rgba(255, 255, 255, .7);
 }
 
 /* soft text glow on hero title for depth */
 .hero-title {
-  text-shadow:
-    0 0 6px rgba(255, 255, 255, .55),
-    0 0 18px rgba(255, 255, 255, .35),
-    0 0 40px rgba(255, 255, 255, .22),
-    0 0 80px rgba(255, 255, 255, .12);
+  text-shadow: 0 5px 10px #0057ff26, 0 -5px 10px #ff5a001a, 0 -5px 25px #ffffff4d;
 }
-/* keep .metal glow from filter only — don't inherit text-shadow */
-.hero-title .metal { text-shadow: none; }
 
 /* respect reduced-motion — disable shimmer/pulse */
 @media (prefers-reduced-motion: reduce) {
@@ -531,13 +515,8 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   letter-spacing: -.03em;
   line-height: 1.08;
   max-width: 18ch;
-  text-shadow:
-    0 0 6px rgba(255, 255, 255, .55),
-    0 0 18px rgba(255, 255, 255, .35),
-    0 0 40px rgba(255, 255, 255, .22),
-    0 0 80px rgba(255, 255, 255, .12);
+  text-shadow: 0 4px 10px #0057ff33, 0 -4px 10px #ff5a0026, 0 0 30px #fff3;
 }
-.info-lead .metal { text-shadow: none; }
 
 /* photo frames — bordered rounded cards like the reference */
 .info-gallery { display: flex; flex-direction: column; gap: 20px; }
