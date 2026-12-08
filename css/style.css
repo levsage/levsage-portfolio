@@ -530,7 +530,12 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   letter-spacing: -.03em;
   line-height: 1.08;
   max-width: 18ch;
+  text-shadow:
+    0 0 30px rgba(255, 255, 255, .12),
+    0 0 60px rgba(255, 255, 255, .06),
+    0 0 12px rgba(255, 255, 255, .15);
 }
+.info-lead .metal { text-shadow: none; }
 
 /* photo frames — bordered rounded cards like the reference */
 .info-gallery { display: flex; flex-direction: column; gap: 20px; }
