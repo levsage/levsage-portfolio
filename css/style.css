@@ -537,6 +537,17 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   filter: blur(40px);
   pointer-events: none;
 }
+/* fade gradient at hero bottom — blends glow smoothly into the dark next section */
+.info-hero-fade {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--background) 72%);
+  pointer-events: none;
+}
 /* content sits above background effects */
 .info-hero > .eyebrow,
 .info-hero > .info-lead {
