@@ -289,10 +289,9 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 }
 
 /* exact reference .text-info-hero-serif (Info page metallic word) */
+/* Info page keeps same texture as Work — only glow slightly different per reference */
 .metal--info {
-  background-image: linear-gradient(to bottom, #f2f2f2 50%, #f2f2f233);
-  letter-spacing: -1px;
-  text-shadow: 0 4px 6px #0057ff26, 0 -4px 6px #ff5a001a, 0 0 20px #ffffff40;
+  text-shadow: 0 4px 10px #0057ff33, 0 -4px 10px #ff5a0026, 0 0 30px #fff3;
 }
 
 /* exact reference .text-hero.project-title (project card titles) */
