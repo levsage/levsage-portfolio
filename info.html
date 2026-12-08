@@ -7,7 +7,7 @@
   <meta name="description" content="LevSage — About, experience and friends.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Gloock&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Inter:wght@300..700&family=Gloock&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f2f2f2'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23101010' text-anchor='middle'>LS</text></svg>">
 </head>
@@ -19,11 +19,11 @@
     <div class="loading-text">Just a moment.</div>
   </div>
 
-  <!-- Nav bar -->
+  <!-- Nav -->
   <header class="nav-bar">
     <div class="nav-left">
       <a href="index.html" class="logomark" aria-label="Home">
-        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="48" height="48" rx="12" fill="#f2f2f2"/>
           <path d="M14 12v18h12" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="33" cy="33" r="4.5" fill="#101010"/>
@@ -33,72 +33,73 @@
         <div class="nav-name">LevSage</div>
         <div class="nav-role">Portfolio</div>
       </div>
-    </div>
 
-    <nav class="nav-center" aria-label="Main">
-      <span class="nav-indicator-pill" id="navPill"></span>
-      <span class="nav-indicator-glow" id="navGlow"></span>
-      <a href="index.html" class="nav-link" data-nav="work">Work</a>
-      <a href="info.html" class="nav-link is-active" data-nav="info">Info</a>
-    </nav>
+      <nav class="nav-center" aria-label="Main">
+        <a href="index.html" class="nav-link">Work</a>
+        <a href="info.html" class="nav-link is-active">Info</a>
+      </nav>
+    </div>
 
     <div class="nav-right">
       <div class="chip-socials-wrapper">
         <!-- TODO(boss): replace with real LinkedIn / Resume links -->
         <a class="chip-socials" href="#" target="_blank" rel="noopener">
           LinkedIn
-          <svg class="icon-external" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-external" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </a>
         <a class="chip-socials" href="#" target="_blank" rel="noopener">
           Resume
-          <svg class="icon-external" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-external" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </a>
       </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-        <svg class="icon-at" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
+
+      <div class="menu-anchor">
+        <button class="menu-toggle" id="menuToggle" aria-label="Contact menu" aria-expanded="false">
+          <svg class="icon-at" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+
+        <!-- Contact dropdown -->
+        <div class="contact-popover" id="contactPopover" hidden>
+          <!-- TODO(boss): replace with real links -->
+          <a class="popover-link" href="#" target="_blank" rel="noopener">
+            LinkedIn
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </a>
+          <a class="popover-link" href="#" target="_blank" rel="noopener">
+            Resume
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
-
-  <!-- Fullscreen menu -->
-  <div class="mobile-popup-menu" id="menuOverlay" hidden>
-    <div class="menu-cards-wrapper">
-      <div class="menu-card">
-        <div class="menu-card-label">MAIN</div>
-        <div class="menu-items-wrapper">
-          <a href="index.html" class="menu-item">Work</a>
-          <a href="info.html" class="menu-item is-current">Info</a>
-        </div>
-      </div>
-      <div class="menu-card">
-        <div class="menu-card-label">CONTACT</div>
-        <div class="menu-items-wrapper">
-          <!-- TODO(boss): replace with real links -->
-          <a href="#" class="menu-item" target="_blank" rel="noopener">LinkedIn
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-          <a href="#" class="menu-item" target="_blank" rel="noopener">Resume
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <main class="info-page">
     <!-- Intro -->
     <section class="info-hero reveal">
-      <div class="info-eyebrow">ABOUT ME</div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span class="eyebrow-caps">About Me</span>
+      </div>
       <h1 class="info-lead">
-        I'm passionate about crafting <span class="info-serif">beautiful</span> products that empower people.
+        I'm passionate about creating beautiful products that <em class="metal">empower people.</em>
       </h1>
     </section>
 
-    <!-- Photo grid (placeholders — boss will send real photos) -->
-    <section class="info-grid reveal">
-      <div class="info-photo">PHOTO 01</div>
-      <div class="info-photo">PHOTO 02</div>
+    <!-- Photos (placeholders — boss will send real photos) -->
+    <section class="info-gallery reveal">
+      <div class="photo-frame photo-frame--tall">
+        <div class="photo-placeholder">PHOTO 01</div>
+      </div>
+      <div class="photo-row">
+        <div class="photo-frame">
+          <div class="photo-placeholder">PHOTO 02</div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">PHOTO 03</div>
+        </div>
+      </div>
     </section>
 
     <!-- Story block 1 -->
@@ -130,14 +131,20 @@
       </p>
     </section>
 
-    <section class="info-grid reveal">
-      <div class="info-photo">PHOTO 03</div>
-      <div class="info-photo">PHOTO 04</div>
+    <section class="info-gallery reveal">
+      <div class="photo-row">
+        <div class="photo-frame">
+          <div class="photo-placeholder">PHOTO 04</div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">PHOTO 05</div>
+        </div>
+      </div>
     </section>
 
     <!-- Experience -->
-    <section class="info-block reveal" style="max-width: none;">
-      <h2>EXPERIENCE</h2>
+    <section class="info-block info-block--wide reveal">
+      <h2 class="info-heading-caps">Experience</h2>
       <div class="experience-list">
         <!-- TODO(boss): replace with your real experience -->
         <div class="experience-item">
@@ -162,8 +169,8 @@
     </section>
 
     <!-- Friends -->
-    <section class="info-block reveal" style="max-width: none;">
-      <h2>FRIENDS</h2>
+    <section class="info-block info-block--wide reveal">
+      <h2 class="info-heading-caps">Friends</h2>
       <!-- TODO(boss): replace with your real friends/links -->
       <div class="friends-grid">
         <a href="#" class="friend-card" target="_blank" rel="noopener">
@@ -204,7 +211,7 @@
   <footer class="footer">
     <div class="footer-top-wrapper reveal">
       <a href="index.html" class="logomark-footer" aria-label="Home">
-        <svg viewBox="0 0 48 48" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="48" height="48" rx="12" fill="#f2f2f2"/>
           <path d="M14 12v18h12" stroke="#101010" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="33" cy="33" r="4.5" fill="#101010"/>
@@ -220,10 +227,10 @@
           <div class="footer-links-label">CONTACT</div>
           <!-- TODO(boss): replace with real links -->
           <a href="#" class="footer-link" target="_blank" rel="noopener">LinkedIn
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <a href="#" class="footer-link" target="_blank" rel="noopener">Resume
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
         </div>
       </div>
