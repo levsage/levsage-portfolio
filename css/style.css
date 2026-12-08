@@ -297,7 +297,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 24px var(--pad) 96px;
+  padding: 16px var(--pad) 96px;
   display: flex;
   flex-direction: column;
 }
