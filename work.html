@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LevSage — Info</title>
-  <meta name="description" content="LevSage — About, experience and friends.">
+  <title>LevSage — Portfolio</title>
+  <meta name="description" content="LevSage — Portfolio. I craft products, interactions & stories.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Inter:wght@300..700&family=Gloock&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,8 +35,8 @@
       </div>
 
       <nav class="nav-center" aria-label="Main">
-        <a href="index.html" class="nav-link">Work</a>
-        <a href="info.html" class="nav-link is-active">Info</a>
+        <a href="index.html" class="nav-link">Info</a>
+        <a href="work.html" class="nav-link is-active">Work</a>
       </nav>
     </div>
 
@@ -75,135 +75,89 @@
     </div>
   </header>
 
-  <main class="info-page">
-    <!-- Intro -->
-    <section class="info-hero reveal">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-caps">About Me</span>
-      </div>
-      <h1 class="info-lead">
-        I'm passionate about creating beautiful products that <em class="metal">empower people.</em>
-      </h1>
-    </section>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-    <!-- Photos (placeholders — boss will send real photos) -->
-    <section class="info-gallery reveal">
-      <div class="photo-frame photo-frame--tall">
-        <div class="photo-placeholder">PHOTO 01</div>
-      </div>
-      <div class="photo-row">
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 02</div>
+      <div class="hero-inner reveal">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          LevSage — Portfolio
         </div>
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 03</div>
-        </div>
+
+        <h1 class="hero-title">I craft products, interactions &amp; <em class="metal">stories.</em></h1>
+
+        <p class="hero-sub">
+          Building things for the web. Based in Dhaka.<br>
+          <span class="dim">Always learning, always shipping.</span>
+        </p>
       </div>
     </section>
 
-    <!-- Story block 1 -->
-    <section class="info-block reveal">
-      <h2>My background.</h2>
-      <!-- TODO(boss): replace with your real story -->
-      <p>
-        Placeholder — a short story about where you started, what you studied,
-        and what got you hooked on building things for the web. Send me your
-        details, boss, and I'll drop them right in here.
-      </p>
-      <p>
-        I care about modularity, craft and attention to detail — how digital
-        products can evolve alongside the people who use them.
-      </p>
-    </section>
-
-    <!-- Story block 2 -->
-    <section class="info-block reveal">
-      <h2>How I got here.</h2>
-      <!-- TODO(boss): replace with your real story -->
-      <p>
-        Placeholder — the journey: first projects, first wins, first lessons
-        learned the hard way. This is your story, so tell it your way.
-      </p>
-      <p>
-        I wanted to push my craft at a faster pace and have a positive impact
-        on vastly more people.
-      </p>
-    </section>
-
-    <section class="info-gallery reveal">
-      <div class="photo-row">
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 04</div>
-        </div>
-        <div class="photo-frame">
-          <div class="photo-placeholder">PHOTO 05</div>
-        </div>
+    <!-- Selected Work -->
+    <section class="work-section" id="work">
+      <div class="section-divider"></div>
+      <div class="section-label reveal">
+        <svg class="icon-arrow-down" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Selected Work '26
       </div>
-    </section>
 
-    <!-- Experience -->
-    <section class="info-block info-block--wide reveal">
-      <h2 class="info-heading-caps">Experience</h2>
-      <div class="experience-list">
-        <!-- TODO(boss): replace with your real experience -->
-        <div class="experience-item">
-          <div class="experience-company">Company One</div>
-          <div class="experience-role">Role title</div>
-          <div class="experience-date">2024 — Present</div>
-          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">Company Two</div>
-          <div class="experience-role">Role title</div>
-          <div class="experience-date">2022 — 2024</div>
-          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-company">Company Three</div>
-          <div class="experience-role">Role title</div>
-          <div class="experience-date">2020 — 2022</div>
-          <div class="experience-desc">Placeholder — one or two lines about what you did there and the impact you made.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Friends -->
-    <section class="info-block info-block--wide reveal">
-      <h2 class="info-heading-caps">Friends</h2>
-      <!-- TODO(boss): replace with your real friends/links -->
-      <div class="friends-grid">
-        <a href="#" class="friend-card" target="_blank" rel="noopener">
-          <span class="friend-name">Friend One</span>
-          <span class="friend-role">Role — Company</span>
-          <span class="friend-link">website.com
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
+      <div class="container-projects">
+        <!-- TODO(boss): replace titles, descriptions and images with your real projects -->
+        <a href="#" class="projectcard reveal">
+          <div class="projectcard-banner">
+            <img src="images/project-1.jpg" alt="Project One" loading="lazy">
+            <div class="projectcard-overlay">
+              <div class="projectcard-title-row">
+                <span class="projectcard-title">Project One</span>
+                <svg class="icon-projectcard-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="projectcard-desc"><span class="strong">Client, '26</span> <span class="dash">—</span> <span class="muted">Short one-line description of the project goes here.</span></div>
+            </div>
+          </div>
         </a>
-        <a href="#" class="friend-card" target="_blank" rel="noopener">
-          <span class="friend-name">Friend Two</span>
-          <span class="friend-role">Role — Company</span>
-          <span class="friend-link">website.com
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
+
+        <a href="#" class="projectcard reveal">
+          <div class="projectcard-banner">
+            <img src="images/project-2.jpg" alt="Project Two" loading="lazy">
+            <div class="projectcard-overlay">
+              <div class="projectcard-title-row">
+                <span class="projectcard-title">Project Two</span>
+                <svg class="icon-projectcard-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="projectcard-desc"><span class="strong">Client, '25</span> <span class="dash">—</span> <span class="muted">Short one-line description of the project goes here.</span></div>
+            </div>
+          </div>
         </a>
-        <a href="#" class="friend-card" target="_blank" rel="noopener">
-          <span class="friend-name">Friend Three</span>
-          <span class="friend-role">Role — Company</span>
-          <span class="friend-link">website.com
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
+
+        <a href="#" class="projectcard reveal">
+          <div class="projectcard-banner">
+            <img src="images/project-3.jpg" alt="Project Three" loading="lazy">
+            <div class="projectcard-overlay">
+              <div class="projectcard-title-row">
+                <span class="projectcard-title">Project Three</span>
+                <svg class="icon-projectcard-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="projectcard-desc"><span class="strong">Client, '25</span> <span class="dash">—</span> <span class="muted">Short one-line description of the project goes here.</span></div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="projectcard reveal">
+          <div class="projectcard-banner">
+            <img src="images/project-4.jpg" alt="Project Four" loading="lazy">
+            <div class="projectcard-overlay">
+              <div class="projectcard-title-row">
+                <span class="projectcard-title">Project Four</span>
+                <svg class="icon-projectcard-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="projectcard-desc"><span class="strong">Client, '24</span> <span class="dash">—</span> <span class="muted">Short one-line description of the project goes here.</span></div>
+            </div>
+          </div>
         </a>
       </div>
-    </section>
-
-    <!-- Thanks -->
-    <section class="info-block reveal">
-      <h2>Thanks for stopping by!</h2>
-      <p>
-        In my spare time you'll probably find me exploring new tech, shipping
-        side projects, or perfecting the next cup of tea.
-      </p>
     </section>
   </main>
 
@@ -220,8 +174,8 @@
       <div class="footer-links-column-wrapper">
         <div class="footer-links-column">
           <div class="footer-links-label">MAIN</div>
-          <a href="index.html" class="footer-link">Work</a>
-          <a href="info.html" class="footer-link">Info</a>
+          <a href="index.html" class="footer-link">Info</a>
+          <a href="work.html" class="footer-link">Work</a>
         </div>
         <div class="footer-links-column">
           <div class="footer-links-label">CONTACT</div>
