@@ -499,7 +499,7 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 140px var(--pad) 96px;
+  padding: 0 var(--pad) 96px;
   display: flex;
   flex-direction: column;
   gap: clamp(56px, 9vw, 104px);
