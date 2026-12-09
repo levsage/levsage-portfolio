@@ -30,6 +30,15 @@ function Hero() {
     <section className="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28 lg:pt-52 lg:pb-36">
       {/* Ambient light */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* Info hero image — planet-arc sunrise, fading into the page */}
+        <img
+          src={profile.heroImage}
+          alt=""
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[62%_100%] opacity-90 sm:object-[50%_100%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />
         <div className="absolute top-[4%] left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-white/[0.05] blur-[120px] sm:h-[46rem] sm:w-[46rem]" />
         <div className="absolute top-[26%] left-[38%] h-[16rem] w-[28rem] -translate-x-1/2 rounded-full bg-amber-100/[0.04] blur-[90px]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />

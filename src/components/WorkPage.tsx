@@ -57,11 +57,25 @@ export function WorkPage({ onNavigate, onCopy }: WorkPageProps) {
 
 function WorkHero() {
   return (
-    <section className="relative overflow-hidden pt-40 pb-12 sm:pt-52 sm:pb-16 lg:pt-60 lg:pb-20">
+    <section className="relative overflow-hidden pt-40 pb-16 sm:pt-52 sm:pb-20 lg:pt-60 lg:pb-24">
       <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* Work hero image — full-bleed background (mobile look untouched).
+            On desktop the crop pulls the bright horizon up into the text,
+            so the frame is nudged down a little via object-position. */}
+        <img
+          src={work.heroImage}
+          alt=""
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_42%] opacity-90 sm:object-[50%_26%] lg:object-[50%_22%]"
+        />
+        {/* Top shade keeps the eyebrow + headline readable on all screens,
+            slightly stronger on desktop where the horizon sits lower */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/10 to-transparent sm:from-ink sm:via-ink/35 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/10 to-transparent" />
         <div className="absolute top-[4%] left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-white/[0.05] blur-[120px] sm:h-[46rem] sm:w-[46rem]" />
         <div className="absolute top-[28%] left-[62%] h-[16rem] w-[28rem] -translate-x-1/2 rounded-full bg-sky-100/[0.035] blur-[90px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+        {/* Bottom melt into the page — taller on desktop so the glow clears the intro text */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink sm:h-64" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">

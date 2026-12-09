@@ -7,6 +7,8 @@ export const profile = {
   handle: "@levsageai",
   username: "levsageai",
   avatar: "https://i.ibb.co/v44vxbmD/IMG-20260819-190803-496.jpg",
+  /** Info page hero image — planet-arc sunrise (https://ibb.co.com/m5nKnd7H) */
+  heroImage: "https://i.ibb.co/s9T4TcrF/b-make-this-4k-make-th.webp",
   location: "Dhaka",
   year: new Date().getFullYear(),
   tagline: "I design, build & create",
@@ -166,6 +168,8 @@ export const offDuty = {
 /* ------------------------------ Work page ----------------------------- */
 
 export const work = {
+  /** Work page hero image — blue horizon sunrise (https://ibb.co.com/QFVB9JvM) */
+  heroImage: "https://i.ibb.co/BVJDLf2B/b-make-it-4k-and-clean.webp",
   eyebrow: "Work",
   tagline: "Building communities across",
   taglineAccent: "Web3 & Discord.",
