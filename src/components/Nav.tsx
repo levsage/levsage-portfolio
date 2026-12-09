@@ -124,8 +124,8 @@ export function Nav({ page, onNavigate, onCopy }: NavProps) {
                     "relative z-10 rounded-full font-medium transition-[width,padding,font-size,color,background-color] duration-500",
                     EASE,
                     compact
-                      ? "w-[4.25rem] py-1.5 text-sm sm:w-20 sm:text-[0.95rem]"
-                      : "w-[5.25rem] py-3 text-[1.05rem] sm:w-28 sm:text-lg",
+                      ? "w-[3.85rem] py-1.5 text-sm sm:w-20 sm:text-[0.95rem]"
+                      : "w-[4.5rem] py-2.5 text-[0.98rem] sm:w-28 sm:py-3 sm:text-lg",
                     active
                       ? "bg-gradient-to-b from-white/[0.14] to-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                       : "text-zinc-400 hover:text-zinc-100"
@@ -139,14 +139,14 @@ export function Nav({ page, onNavigate, onCopy }: NavProps) {
         </nav>
 
         {/* ---------------------------------------------------------- */}
-        {/* Icon bar: X · Discord · Email · avatar (profile card)       */}
+        {/* Icon bar: X · Discord · GitHub · Email · avatar             */}
         {/* ---------------------------------------------------------- */}
         <div ref={contactRef} className="pointer-events-auto relative">
           <div
             className={cn(
               "flex items-center rounded-full border border-white/10 bg-black/55 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-[padding,gap] duration-500",
               EASE,
-              compact ? "gap-0.5 p-1" : "gap-1 p-1.5"
+              compact ? "gap-0.5 p-1" : "gap-0.5 p-1 sm:gap-1 sm:p-1.5"
             )}
           >
             {links.map((link) => (
@@ -161,7 +161,7 @@ export function Nav({ page, onNavigate, onCopy }: NavProps) {
 
             <span
               aria-hidden
-              className={cn("mx-1 w-px bg-white/10 transition-[height] duration-500", compact ? "h-4" : "h-5")}
+              className={cn("mx-0.5 w-px bg-white/10 transition-[height] duration-500 sm:mx-1", compact ? "h-3.5" : "h-4 sm:h-5")}
             />
 
             <button
@@ -172,7 +172,7 @@ export function Nav({ page, onNavigate, onCopy }: NavProps) {
               className={cn(
                 "group relative shrink-0 rounded-full transition-[width,height,box-shadow] duration-500",
                 EASE,
-                compact ? "h-8 w-8" : "h-9 w-9 sm:h-10 sm:w-10",
+                compact ? "h-7 w-7 sm:h-8 sm:w-8" : "h-8 w-8 sm:h-9 sm:w-9",
                 contactOpen
                   ? "shadow-[0_0_0_2px_rgba(255,255,255,0.7),0_0_24px_-2px_rgba(255,255,255,0.45)]"
                   : "shadow-[0_0_0_1px_rgba(255,255,255,0.18)] hover:shadow-[0_0_0_2px_rgba(255,255,255,0.5),0_0_24px_-4px_rgba(255,255,255,0.35)]"
@@ -260,11 +260,18 @@ function IconAction({
   const base = cn(
     "group relative flex shrink-0 items-center justify-center rounded-full text-zinc-300 transition-[width,height,color,background-color] duration-500 hover:bg-white/10 hover:text-white",
     EASE,
-    compact ? "h-8 w-8" : "h-9 w-9 sm:h-10 sm:w-10",
+    compact ? "h-7 w-7 sm:h-8 sm:w-8" : "h-8 w-8 sm:h-9 sm:w-9",
     className
   );
-  const iconClass = cn("transition-[width,height] duration-500", compact ? "h-3.5 w-3.5" : "h-4 w-4");
-  const label = link.id === "x" ? "X" : link.id === "discord" ? "Copy Discord" : "Email";
+  const iconClass = cn("transition-[width,height] duration-500", compact ? "h-3.5 w-3.5" : "h-3.5 w-3.5 sm:h-4 sm:w-4");
+  const label =
+    link.id === "x"
+      ? "X"
+      : link.id === "discord"
+        ? "Copy Discord"
+        : link.id === "github"
+          ? "GitHub"
+          : "Email";
 
   if (link.href) {
     return (

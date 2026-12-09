@@ -2,12 +2,12 @@ import { about, experience, focus, offDuty, profile, skills, stats } from "@/dat
 import { cn } from "@/utils/cn";
 import { Reveal } from "./Reveal";
 import { ArrowRight, Avatar, Eyebrow, Index, SpotlightCard } from "./ui";
-import { ContactSection } from "./ContactSection";
+import { ContactSection, type CopyFn } from "./ContactSection";
 import { Typewriter } from "./Typewriter";
 import { CountUp, Words } from "./motion";
 import type { Page } from "./Nav";
 
-export function InfoPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
+export function InfoPage({ onNavigate, onCopy }: { onNavigate: (p: Page) => void; onCopy: CopyFn }) {
   return (
     <>
       <Hero />
@@ -16,7 +16,7 @@ export function InfoPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
       <Skills />
       <Focus />
       <OffDuty onNavigate={onNavigate} />
-      <ContactSection />
+      <ContactSection onCopy={onCopy} />
     </>
   );
 }

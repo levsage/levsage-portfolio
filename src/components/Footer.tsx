@@ -26,12 +26,12 @@ export function Footer({ page, onNavigate, onCopy }: FooterProps) {
 
   return (
     <footer className="border-t border-white/10 bg-ink-2">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-10 sm:px-8 sm:pt-20">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 lg:grid-cols-12">
+      <div className="mx-auto max-w-6xl px-6 pt-12 pb-8 sm:px-8 sm:pt-16">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-12">
           {/* Main */}
           <div className="lg:col-span-2">
             <p className="eyebrow">Main</p>
-            <ul className="mt-7 space-y-5">
+            <ul className="mt-5 space-y-3.5">
               <li>
                 <button
                   type="button"
@@ -56,7 +56,7 @@ export function Footer({ page, onNavigate, onCopy }: FooterProps) {
           {/* Profile */}
           <div className="lg:col-span-3">
             <p className="eyebrow">Profile</p>
-            <ul className="mt-7 space-y-5">
+            <ul className="mt-5 space-y-3.5">
               <li className="text-lg text-zinc-200 sm:text-[1.35rem]">{profile.handle}</li>
               <li>
                 <button
@@ -78,7 +78,7 @@ export function Footer({ page, onNavigate, onCopy }: FooterProps) {
           {/* Connect */}
           <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <p className="eyebrow">Connect</p>
-            <ul className="mt-7 space-y-5">
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 sm:block sm:space-y-3.5">
               {links.map((link) => (
                 <li key={link.id} className="flex items-center gap-3">
                   {link.href ? (
@@ -118,7 +118,7 @@ export function Footer({ page, onNavigate, onCopy }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-3 border-t border-white/[0.06] pt-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:text-base">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.06] pt-7 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:text-base">
           <p>
             © {profile.year} {profile.name}. All Rights Reserved.
           </p>

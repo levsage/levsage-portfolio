@@ -24,7 +24,7 @@ export const profile = {
 /* --------------------------- Links & contact -------------------------- */
 
 export type ContactLink = {
-  id: "x" | "discord" | "email";
+  id: "x" | "discord" | "github" | "email";
   label: string;
   value: string;
   /** Opens in a new tab / mail client when present */
@@ -49,6 +49,14 @@ export const links: ContactLink[] = [
     value: "levsageai",
     copy: "levsageai",
     note: "Where most of my work happens",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    value: "github.com/levsage",
+    href: "https://github.com/levsage",
+    copy: "https://github.com/levsage",
+    note: "Web games, code & open builds",
   },
   {
     id: "email",
@@ -165,11 +173,14 @@ export const work = {
   introSoft: "Mainly working in Web3 and Discord — active every day.",
 };
 
-export const workStats: Stat[] = [
-  { label: "X (Twitter) followers", value: 10, unit: "k", suffix: "+", caption: "@LevSageAI" },
-  { label: "Dlicom App spotlights", value: 18, suffix: "", caption: "Artworks featured" },
-  { label: "Availability", value: 7, suffix: "/7", caption: "Active every day" },
-];
+export const followerStat: Stat & { href: string } = {
+  label: "X (Twitter) followers",
+  value: 10,
+  unit: "k",
+  suffix: "+",
+  caption: "@LevSageAI",
+  href: "https://x.com/LevSageAI",
+};
 
 export const services = {
   eyebrow: "What I do",
@@ -203,6 +214,41 @@ export const roles = [
   { project: "Acepyr", role: "Influencer, Polymath" },
   { project: "Fluton", role: "Fluton Apex", artKey: "fluton" },
 ] as const;
+
+/* ------------------------------ Projects ------------------------------ */
+
+export type Project = {
+  title: string;
+  community: string;
+  category: string;
+  description: string;
+  href: string;
+  domain: string;
+  tags: readonly string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "DiliJump",
+    community: "DlicomApp",
+    category: "2D Web Game",
+    description:
+      "A Doodle Jump–style arcade game starring the Dlicom mascot. Jump across platforms, collect DLI coins, unlock skins in the Dressing Room, and climb the global leaderboard.",
+    href: "https://dili-jump.vercel.app",
+    domain: "dili-jump.vercel.app",
+    tags: ["Canvas 2D", "Leaderboard", "Instant Play"],
+  },
+  {
+    title: "Fluton Whack",
+    community: "Fluton",
+    category: "Arcade Web Game",
+    description:
+      "Nine holes, sixty seconds, one mallet. Bonk Fluton the cat before he ducks back in — chain hits for up to a 3× combo multiplier, catch the golden cat, and dodge the bombs.",
+    href: "https://flutonwhack.vercel.app",
+    domain: "flutonwhack.vercel.app",
+    tags: ["Arcade", "3× Combo", "Instant Play"],
+  },
+];
 
 /* ------------------------------- Artwork ------------------------------ */
 

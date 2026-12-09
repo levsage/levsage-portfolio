@@ -81,7 +81,11 @@ export default function App() {
       <Nav page={page} onNavigate={navigate} onCopy={handleCopy} />
 
       <main key={page} className="animate-page-in">
-        {page === "info" ? <InfoPage onNavigate={navigate} /> : <WorkPage onNavigate={navigate} />}
+        {page === "info" ? (
+          <InfoPage onNavigate={navigate} onCopy={handleCopy} />
+        ) : (
+          <WorkPage onNavigate={navigate} onCopy={handleCopy} />
+        )}
       </main>
 
       <Footer page={page} onNavigate={navigate} onCopy={handleCopy} />

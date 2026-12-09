@@ -1,18 +1,30 @@
 import { useCallback, useState } from "react";
-import { allArtwork, artCover, artwork, roles, services, work, workStats, type Artwork } from "@/data";
+import {
+  allArtwork,
+  artCover,
+  artwork,
+  followerStat,
+  projects,
+  roles,
+  services,
+  work,
+  type Artwork,
+  type Project,
+} from "@/data";
 import { cn } from "@/utils/cn";
 import { Reveal } from "./Reveal";
-import { ArrowRight, Eyebrow, Index, SpotlightCard } from "./ui";
-import { ContactSection } from "./ContactSection";
+import { ArrowRight, ExternalIcon, Eyebrow, Index, SpotlightCard, XIcon } from "./ui";
+import { ContactSection, type CopyFn } from "./ContactSection";
 import { Lightbox } from "./Lightbox";
 import { CountUp, Words } from "./motion";
 import type { Page } from "./Nav";
 
 type WorkPageProps = {
   onNavigate: (p: Page) => void;
+  onCopy: CopyFn;
 };
 
-export function WorkPage({ onNavigate }: WorkPageProps) {
+export function WorkPage({ onNavigate, onCopy }: WorkPageProps) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const openArt = useCallback((item: Artwork) => {
     const i = allArtwork.findIndex((a) => a.src === item.src);
@@ -23,13 +35,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   return (
     <>
       <WorkHero />
-      <WorkStats />
       <Services />
+      <FollowerSpotlight />
       <Roles onOpen={openArt} />
+      <Projects />
       <Gallery onOpen={openArt} />
       <ContactSection
         title="Let's work together."
-        intro="Open to Web3 projects, community roles and collaborations. Reach out on X, Discord or by email using the icons at the top of the page — I'm active every day."
+        intro="Open to Web3 projects, community roles and collaborations. Reach out on X, Discord, GitHub or by email — I'm active every day."
+        onCopy={onCopy}
       />
       <BackToInfo onNavigate={onNavigate} />
       <Lightbox items={allArtwork} index={lightbox} onClose={close} onChange={setLightbox} />
@@ -81,40 +95,12 @@ function WorkHero() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Stats                                                               */
-/* ------------------------------------------------------------------ */
-
-function WorkStats() {
-  return (
-    <section className="mx-auto max-w-6xl px-6 pb-8 sm:px-8 sm:pb-12">
-      <Reveal>
-        <div className="card grid divide-y divide-white/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {workStats.map((s, i) => (
-            <div key={s.label} className="flex flex-col px-6 py-7 sm:px-8 sm:py-9">
-              <div className="flex items-center justify-between">
-                <p className="text-[0.9rem] text-zinc-400 sm:text-base">{s.label}</p>
-                {i === 2 && <span className="glow-dot animate-pulse-soft" aria-hidden />}
-              </div>
-              <p className="mt-6 font-display text-6xl font-medium tracking-tight text-white sm:mt-10 sm:text-7xl">
-                <CountUp value={s.value} unit={s.unit} />
-                <sup className="ml-0.5 align-super text-[0.42em] font-light text-zinc-500">{s.suffix}</sup>
-              </p>
-              <p className="mt-6 text-[0.9rem] text-zinc-500 sm:mt-10 sm:text-base">{s.caption}</p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* What I do                                                           */
 /* ------------------------------------------------------------------ */
 
 function Services() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
+    <section className="mx-auto max-w-6xl px-6 pt-12 pb-8 sm:px-8 sm:pt-16 sm:pb-10">
       <Reveal>
         <Eyebrow>{services.eyebrow}</Eyebrow>
       </Reveal>
@@ -140,6 +126,59 @@ function Services() {
           </Reveal>
         ))}
       </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* X Audience — single 10k+ followers highlight                        */
+/* ------------------------------------------------------------------ */
+
+function FollowerSpotlight() {
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-6 sm:px-8 sm:py-8">
+      <Reveal>
+        <a
+          href={followerStat.href}
+          target="_blank"
+          rel="noreferrer"
+          className="group block focus:outline-none"
+        >
+          <SpotlightCard lit className="px-7 py-7 sm:px-10 sm:py-9">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-200">
+                    <XIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <p className="text-[0.95rem] text-zinc-400 sm:text-base">{followerStat.label}</p>
+                </div>
+
+                <div className="flex items-baseline gap-4">
+                  <p className="font-display text-6xl font-medium tracking-tight text-white sm:text-7xl">
+                    <CountUp value={followerStat.value} unit={followerStat.unit} />
+                    <sup className="ml-0.5 align-super text-[0.42em] font-light text-zinc-500">
+                      {followerStat.suffix}
+                    </sup>
+                  </p>
+                  <span className="text-base text-zinc-500 sm:text-lg">{followerStat.caption}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] pt-5 sm:border-t-0 sm:pt-0">
+                <span className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-zinc-400 uppercase">
+                  <span className="glow-dot animate-pulse-soft h-1.5 w-1.5" aria-hidden />
+                  Growing daily
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-xs tracking-wider text-zinc-200 transition-colors duration-300 group-hover:border-white/40 group-hover:bg-white group-hover:text-black">
+                  Follow on X
+                  <ExternalIcon className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </div>
+          </SpotlightCard>
+        </a>
+      </Reveal>
     </section>
   );
 }
@@ -201,6 +240,84 @@ function Roles({ onOpen }: { onOpen: (a: Artwork) => void }) {
         })}
       </ul>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Projects — directly above Artwork                                   */
+/* ------------------------------------------------------------------ */
+
+function Projects() {
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
+      <Reveal>
+        <Eyebrow>Projects</Eyebrow>
+      </Reveal>
+      <Reveal delay={60}>
+        <p className="mt-8 max-w-3xl text-xl leading-[1.65] text-zinc-400 sm:text-2xl">
+          Interactive web games and apps I've built for the{" "}
+          <span className="text-white">communities</span> I'm part of.
+        </p>
+      </Reveal>
+
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {projects.map((project, i) => (
+          <Reveal key={project.title} delay={i * 90} className="h-full">
+            <ProjectCard project={project} index={i + 1} />
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Play ${project.title} on ${project.domain}`}
+      className="group block h-full focus:outline-none"
+    >
+      <SpotlightCard lit={index === 1} className="flex h-full flex-col p-7 sm:p-9">
+        <div className="flex items-center justify-between gap-4">
+          <Index n={index} />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-[0.7rem] tracking-wide text-zinc-300">
+            <span className="glow-dot h-1.5 w-1.5" aria-hidden />
+            {project.community} · {project.category}
+          </span>
+        </div>
+
+        <h3 className="mt-10 text-[1.9rem] leading-[1.1] font-medium tracking-tight text-white transition-colors group-hover:text-zinc-100 sm:text-4xl">
+          {project.title}
+        </h3>
+
+        <p className="mt-5 text-base leading-[1.7] text-zinc-400 sm:text-lg">{project.description}</p>
+
+        <div className="mt-6 mb-8 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/10 bg-white/[0.025] px-3 py-1 font-mono text-[0.68rem] tracking-wide text-zinc-400"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-6">
+          <span className="font-mono text-xs tracking-wide text-zinc-500 transition-colors group-hover:text-zinc-300">
+            {project.domain}
+          </span>
+
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black">
+            <span>Play live</span>
+            <ExternalIcon className="h-3.5 w-3.5" />
+          </span>
+        </div>
+      </SpotlightCard>
+    </a>
   );
 }
 
