@@ -215,7 +215,7 @@ export const services = {
 export const roles = [
   { project: "DlicomApp", role: "DCO", artKey: "dlicom" },
   { project: "RetiumChain", role: "Retium Active", artKey: "retium" },
-  { project: "Acepyr", role: "Influencer, Polymath" },
+  { project: "Acepyr", role: "Influencer, Polymath", artKey: "acepyr" },
   { project: "Fluton", role: "Fluton Apex", artKey: "fluton" },
 ] as const;
 
@@ -264,7 +264,7 @@ export type Artwork = {
 };
 
 export type ArtCollection = {
-  key: "retium" | "fluton" | "dlicom";
+  key: "retium" | "fluton" | "acepyr" | "dlicom";
   title: string;
   project: string;
   note: string;
@@ -295,6 +295,19 @@ export const artwork: ArtCollection[] = [
         src: "https://i.ibb.co/TMyRXX3w/HVtz-Yg-Lbo-AAHQ-a.webp",
         alt: "Fluton artwork",
         ratio: 2048 / 1153,
+      },
+    ],
+  },
+  {
+    key: "acepyr",
+    title: "Acepyr",
+    project: "Acepyr",
+    note: "Community artwork",
+    items: [
+      {
+        src: "https://i.ibb.co/3YQBQcdW/23-night-current.png",
+        alt: "Acepyr artwork — V3 is coming, pink droplet logo on dark water",
+        ratio: 1,
       },
     ],
   },
