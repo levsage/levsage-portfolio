@@ -13,10 +13,7 @@ type Props = {
 
 export function Lightbox({ items, index, onClose, onChange }: Props) {
   const open = index !== null;
-  const [loaded, setLoaded] = useState(false);
-
-  // Reset the loading state whenever the image changes.
-  useEffect(() => setLoaded(false), [index]);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   // Keyboard navigation + body scroll lock.
   useEffect(() => {
@@ -37,6 +34,7 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
 
   if (!open) return null;
   const item = items[index!];
+  const loaded = loadedSrc === item.src;
 
   // Portal to <body> so no animated/transformed ancestor can trap the fixed overlay.
   return createPortal(
@@ -74,10 +72,13 @@ export function Lightbox({ items, index, onClose, onChange }: Props) {
           <span className="absolute h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-white/80" />
         )}
         <img
-          key={item.src}
+          key={index}
+          ref={(el) => {
+            if (el?.complete && el.naturalWidth > 0 && !loaded) setLoadedSrc(item.src);
+          }}
           src={item.src}
           alt={item.alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoadedSrc(item.src)}
           className={cn(
             "max-h-[80vh] max-w-[92vw] rounded-2xl object-contain shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] transition-opacity duration-500 sm:max-h-[82vh] sm:max-w-[86vw]",
             loaded ? "opacity-100" : "opacity-0"

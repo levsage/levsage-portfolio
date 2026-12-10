@@ -427,6 +427,9 @@ function ArtTile({
     >
       {!loaded && <span className="absolute inset-0 animate-pulse bg-white/[0.03]" aria-hidden />}
       <img
+        ref={(el) => {
+          if (el?.complete && el.naturalWidth > 0 && !loaded) setLoaded(true);
+        }}
         src={item.src}
         alt={item.alt}
         loading="lazy"

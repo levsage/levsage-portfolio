@@ -2,6 +2,9 @@
  * All portfolio content lives here so it can be edited in one place.
  */
 
+import workHeroImage from "@/assets/work-hero.webp";
+import acepyrImage from "@/assets/acepyr.webp";
+
 export const profile = {
   name: "LevSage",
   handle: "@levsageai",
@@ -168,8 +171,13 @@ export const offDuty = {
 /* ------------------------------ Work page ----------------------------- */
 
 export const work = {
-  /** Work page hero image — blue horizon sunrise (https://ibb.co.com/QFVB9JvM) */
-  heroImage: "https://i.ibb.co/BVJDLf2B/b-make-it-4k-and-clean.webp",
+  /**
+   * Work page hero image — blue horizon sunrise (1683x935).
+   * Bundled locally to avoid external ImgBB loading/503 issues; requested replacement
+   * https://ibb.co.com/zWxHhHR0 returned HTTP 404 (oEmbed 401), so its full-res URL
+   * could not be resolved (its 180x180 thumbnail matched this horizon artwork).
+   */
+  heroImage: workHeroImage,
   eyebrow: "Work",
   tagline: "Building communities across",
   taglineAccent: "Web3 & Discord.",
@@ -305,7 +313,9 @@ export const artwork: ArtCollection[] = [
     note: "Community artwork",
     items: [
       {
-        src: "https://i.ibb.co/3YQBQcdW/23-night-current.png",
+        // Bundled locally (1024x1024); requested replacement https://ibb.co.com/Z6S042bN
+        // returned HTTP 404 (oEmbed 401), and its 180x180 thumbnail matched this artwork.
+        src: acepyrImage,
         alt: "Acepyr artwork — V3 is coming, pink droplet logo on dark water",
         ratio: 1,
       },
