@@ -2,16 +2,28 @@
  * All portfolio content lives here so it can be edited in one place.
  */
 
+import avatarImage from "@/assets/avatar.jpg";
+import infoHeroImage from "@/assets/info-hero.webp";
 import workHeroImage from "@/assets/work-hero.webp";
+import retiumImage from "@/assets/retium.jpg";
+import flutonImage from "@/assets/fluton.webp";
 import acepyrImage from "@/assets/acepyr.webp";
+import dlicom1Image from "@/assets/dlicom-1.webp";
+import dlicom2Image from "@/assets/dlicom-2.webp";
+import dlicom3Image from "@/assets/dlicom-3.jpg";
+import dlicom4Image from "@/assets/dlicom-4.webp";
+import dlicom5Image from "@/assets/dlicom-5.jpg";
+import dlicom6Image from "@/assets/dlicom-6.jpg";
+import dlicom7Image from "@/assets/dlicom-7.jpg";
+import dlicom8Image from "@/assets/dlicom-8.webp";
 
 export const profile = {
   name: "LevSage",
   handle: "@levsageai",
   username: "levsageai",
-  avatar: "https://i.ibb.co/v44vxbmD/IMG-20260819-190803-496.jpg",
-  /** Info page hero image — planet-arc sunrise (https://ibb.co.com/m5nKnd7H) */
-  heroImage: "https://i.ibb.co/s9T4TcrF/b-make-this-4k-make-th.webp",
+  avatar: avatarImage,
+  /** Info page hero image — planet-arc sunrise (bundled locally) */
+  heroImage: infoHeroImage,
   location: "Dhaka",
   year: new Date().getFullYear(),
   tagline: "I design, build & create",
@@ -171,12 +183,7 @@ export const offDuty = {
 /* ------------------------------ Work page ----------------------------- */
 
 export const work = {
-  /**
-   * Work page hero image — blue horizon sunrise (1683x935).
-   * Bundled locally to avoid external ImgBB loading/503 issues; requested replacement
-   * https://ibb.co.com/zWxHhHR0 returned HTTP 404 (oEmbed 401), so its full-res URL
-   * could not be resolved (its 180x180 thumbnail matched this horizon artwork).
-   */
+  /** Work page hero image — blue horizon sunrise (bundled locally) */
   heroImage: workHeroImage,
   eyebrow: "Work",
   tagline: "Building communities across",
@@ -287,7 +294,7 @@ export const artwork: ArtCollection[] = [
     note: "Community artwork",
     items: [
       {
-        src: "https://i.ibb.co/FktDGSnr/Untitled6-20261027204622.jpg",
+        src: retiumImage,
         alt: "Retium artwork — hooded figure holding a glowing pumpkin",
         ratio: 1,
       },
@@ -300,7 +307,7 @@ export const artwork: ArtCollection[] = [
     note: "Community artwork",
     items: [
       {
-        src: "https://i.ibb.co/TMyRXX3w/HVtz-Yg-Lbo-AAHQ-a.webp",
+        src: flutonImage,
         alt: "Fluton artwork",
         ratio: 2048 / 1153,
       },
@@ -313,8 +320,6 @@ export const artwork: ArtCollection[] = [
     note: "Community artwork",
     items: [
       {
-        // Bundled locally (1024x1024); requested replacement https://ibb.co.com/Z6S042bN
-        // returned HTTP 404 (oEmbed 401), and its 180x180 thumbnail matched this artwork.
         src: acepyrImage,
         alt: "Acepyr artwork — V3 is coming, pink droplet logo on dark water",
         ratio: 1,
@@ -328,42 +333,42 @@ export const artwork: ArtCollection[] = [
     note: "18 spotlights — a selection",
     items: [
       {
-        src: "https://i.ibb.co/TMb2LNwb/HSGYtj8bw-AAMp1w.webp",
+        src: dlicom1Image,
         alt: "Dlicom App spotlight artwork 1",
         ratio: 1536 / 2048,
       },
       {
-        src: "https://i.ibb.co/gMfQFdQb/HSp-Ns4-Ra-MAAw-QKN.webp",
+        src: dlicom2Image,
         alt: "Dlicom App spotlight artwork 2",
         ratio: 1,
       },
       {
-        src: "https://i.ibb.co/TBpbbWRk/HQu4jirb0-AAIXXg.jpg",
+        src: dlicom3Image,
         alt: "Dlicom App spotlight artwork 3",
         ratio: 2048 / 1326,
       },
       {
-        src: "https://i.ibb.co/QFPzKYmm/HR6-B-8-Qa-AAAXG4-Y.webp",
+        src: dlicom4Image,
         alt: "Dlicom App spotlight artwork 4",
         ratio: 1536 / 2048,
       },
       {
-        src: "https://i.ibb.co/TxfFn1fL/HRQwb-Pjbk-AEw-Vh-B.jpg",
+        src: dlicom5Image,
         alt: "Dlicom App spotlight artwork 5",
         ratio: 2048 / 1808,
       },
       {
-        src: "https://i.ibb.co/ZpS4Nrpn/HQ5a9tsa4-AAw-Kl-A.jpg",
+        src: dlicom6Image,
         alt: "Dlicom App spotlight artwork 6",
         ratio: 1,
       },
       {
-        src: "https://i.ibb.co/FLKC5bRj/HQX7qw-Zac-AAWx-Hd.jpg",
+        src: dlicom7Image,
         alt: "Dlicom App spotlight artwork 7",
         ratio: 1917 / 2048,
       },
       {
-        src: "https://i.ibb.co/gGvTT2y/HRxe-Q1eb-MAAG8-K6.webp",
+        src: dlicom8Image,
         alt: "Dlicom App spotlight artwork 8",
         ratio: 1,
       },
