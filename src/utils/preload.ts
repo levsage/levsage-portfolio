@@ -1,9 +1,9 @@
 import { allArtwork, profile, work } from "@/data";
 
 /**
- * Every image used anywhere on the site — Info page, Work page,
- * avatar and the full artwork gallery (all bundled locally) — deduped
- * so the first-visit loader can warm and decode them before reveal.
+ * Every image used anywhere on the site (bundled locally from src/assets/) —
+ * Info page, Work page, avatar and the full artwork gallery — deduped so
+ * the first-visit loader can decode and warm them before the site is revealed.
  */
 export function siteImageUrls(): string[] {
   const urls = [profile.avatar, profile.heroImage, work.heroImage, ...allArtwork.map((a) => a.src)].filter(

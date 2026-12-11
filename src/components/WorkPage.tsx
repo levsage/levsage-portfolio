@@ -275,17 +275,32 @@ function Projects() {
       </Reveal>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {projects.map((project, i) => (
-          <Reveal key={project.title} delay={i * 90} className="h-full">
-            <ProjectCard project={project} index={i + 1} />
-          </Reveal>
-        ))}
+        {projects.map((project, i) => {
+          const featured = i === 0 && projects.length % 2 === 1;
+          return (
+            <Reveal
+              key={project.title}
+              delay={i * 90}
+              className={cn("h-full", featured && "md:col-span-2")}
+            >
+              <ProjectCard project={project} index={i + 1} featured={featured} />
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({
+  project,
+  index,
+  featured = false,
+}: {
+  project: Project;
+  index: number;
+  featured?: boolean;
+}) {
   return (
     <a
       href={project.href}
@@ -307,7 +322,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.title}
         </h3>
 
-        <p className="mt-5 text-base leading-[1.7] text-zinc-400 sm:text-lg">{project.description}</p>
+        <p
+          className={cn(
+            "mt-5 text-base leading-[1.7] text-zinc-400 sm:text-lg",
+            featured && "max-w-2xl"
+          )}
+        >
+          {project.description}
+        </p>
 
         <div className="mt-6 mb-8 flex flex-wrap gap-2">
           {project.tags.map((tag) => (

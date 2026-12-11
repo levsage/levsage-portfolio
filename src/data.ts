@@ -21,8 +21,9 @@ export const profile = {
   name: "LevSage",
   handle: "@levsageai",
   username: "levsageai",
+  /** Profile avatar — bundled locally from src/assets/avatar.jpg */
   avatar: avatarImage,
-  /** Info page hero image — planet-arc sunrise (bundled locally) */
+  /** Info page hero image — planet-arc sunrise, bundled locally from src/assets/info-hero.webp */
   heroImage: infoHeroImage,
   location: "Dhaka",
   year: new Date().getFullYear(),
@@ -183,7 +184,7 @@ export const offDuty = {
 /* ------------------------------ Work page ----------------------------- */
 
 export const work = {
-  /** Work page hero image — blue horizon sunrise (bundled locally) */
+  /** Work page hero image — blue horizon sunrise (1683x935), bundled locally from src/assets/work-hero.webp */
   heroImage: workHeroImage,
   eyebrow: "Work",
   tagline: "Building communities across",
@@ -248,6 +249,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Fluton Shadow Paws",
+    community: "Fluton",
+    category: "Action Web Game",
+    description:
+      "A wave-based action shooter starring Fluton the cat. Jump, slide or air-dash past shooting rats, rushing dogs and bulldogs, battle a boss every 5 waves, stack up to a 10× combo multiplier, and cycle through weapons with pickups.",
+    href: "https://fluton-shadow-paws.vercel.app",
+    domain: "fluton-shadow-paws.vercel.app",
+    tags: ["Wave Shooter", "10× Combo", "Instant Play"],
+  },
+  {
     title: "DiliJump",
     community: "DlicomApp",
     category: "2D Web Game",
@@ -309,7 +320,7 @@ export const artwork: ArtCollection[] = [
       {
         src: flutonImage,
         alt: "Fluton artwork",
-        ratio: 2048 / 1153,
+        ratio: 639 / 360,
       },
     ],
   },
@@ -335,7 +346,7 @@ export const artwork: ArtCollection[] = [
       {
         src: dlicom1Image,
         alt: "Dlicom App spotlight artwork 1",
-        ratio: 1536 / 2048,
+        ratio: 480 / 640,
       },
       {
         src: dlicom2Image,
@@ -345,17 +356,17 @@ export const artwork: ArtCollection[] = [
       {
         src: dlicom3Image,
         alt: "Dlicom App spotlight artwork 3",
-        ratio: 2048 / 1326,
+        ratio: 639 / 414,
       },
       {
         src: dlicom4Image,
         alt: "Dlicom App spotlight artwork 4",
-        ratio: 1536 / 2048,
+        ratio: 480 / 640,
       },
       {
         src: dlicom5Image,
         alt: "Dlicom App spotlight artwork 5",
-        ratio: 2048 / 1808,
+        ratio: 640 / 565,
       },
       {
         src: dlicom6Image,
@@ -365,7 +376,7 @@ export const artwork: ArtCollection[] = [
       {
         src: dlicom7Image,
         alt: "Dlicom App spotlight artwork 7",
-        ratio: 1917 / 2048,
+        ratio: 599 / 640,
       },
       {
         src: dlicom8Image,
